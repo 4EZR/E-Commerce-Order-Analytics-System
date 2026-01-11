@@ -1,0 +1,27 @@
+{
+  "report": "product-performance",
+  "generated_at": "2024-01-31T12:00:00Z",
+  "row_count": 2,
+  "data": [
+    {
+      "product_name": "Electronics Gadget 1",
+      "category_name": "Electronics",
+      "total_revenue": 259.97,
+      "units_sold": 3,
+      "category_revenue_rank": 1,
+      "pct_of_category_revenue": 100.0,
+      "mom_revenue_change_pct": 0.0,
+      "top_20pct_in_category": true
+    },
+    {
+      "product_name": "Books Paperback 3",
+      "category_name": "Books",
+      "total_revenue": 37.5,
+      "units_sold": 3,
+      "category_revenue_rank": 1,
+      "pct_of_category_revenue": 100.0,
+      "mom_revenue_change_pct": 0.0,
+      "top_20pct_in_category": true
+    }
+  ]
+}

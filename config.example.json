@@ -1,0 +1,11 @@
+{
+  "host": "localhost",
+  "port": 5432,
+  "user": "screening",
+  "password": "screening",
+  "database": "screening_ecom",
+  "sslmode": "disable",
+  "output": "./reports",
+  "api_url": "https://api.bi-platform.com/v1/reports",
+  "api_token": "REPLACE_ME"
+}
