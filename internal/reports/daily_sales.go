@@ -1,3 +1,4 @@
+// Package reports defines the daily sales SQL used for BI push.
 package reports
 
 const dailySalesSQL = `WITH day_orders AS (
@@ -37,6 +38,7 @@ SELECT
     COALESCE((SELECT category_name FROM category_top), '') AS top_category
 FROM day_orders d;`
 
+// DailySalesSQL returns the BI daily sales summary query.
 func DailySalesSQL() string {
 	return dailySalesSQL
 }

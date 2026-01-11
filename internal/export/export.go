@@ -1,3 +1,4 @@
+// Package export handles report serialization to JSON.
 package export
 
 import (
@@ -16,6 +17,7 @@ type Result struct {
 	Data        []interface{} `json:"data"`
 }
 
+// RowsToJSON serializes SQL rows into a JSON report file.
 func RowsToJSON(reportKey, outputDir string, rows *sql.Rows) (string, int, error) {
 	cols, err := rows.Columns()
 	if err != nil {

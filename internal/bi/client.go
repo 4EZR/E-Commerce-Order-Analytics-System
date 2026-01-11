@@ -1,3 +1,4 @@
+// Package bi sends BI platform payloads with retry logic.
 package bi
 
 import (
@@ -21,6 +22,7 @@ type DailySalesData struct {
 	TopCategory       string  `json:"top_category"`
 }
 
+// DailySalesPayload matches the BI API schema for daily sales.
 type DailySalesPayload struct {
 	ReportType  string         `json:"report_type"`
 	Date        string         `json:"date"`
@@ -34,6 +36,7 @@ type Client struct {
 	APIToken   string
 }
 
+// SendDailySales builds the daily payload and posts it to the BI API.
 func (c Client) SendDailySales(ctx context.Context, db *sql.DB, reportDate time.Time) (DailySalesPayload, error) {
 	payload, err := buildDailySalesPayload(ctx, db, reportDate)
 	if err != nil {

@@ -1,3 +1,4 @@
+// Package config loads configuration from environment variables and JSON files.
 package config
 
 import (
@@ -19,6 +20,7 @@ type Config struct {
 	APIToken string `json:"api_token"`
 }
 
+// Load reads config from env and optionally overlays values from a JSON file.
 func Load(path string) (Config, error) {
 	cfg := fromEnv()
 	if path == "" {
@@ -66,6 +68,7 @@ func Load(path string) (Config, error) {
 	return cfg, nil
 }
 
+// fromEnv builds a Config using environment variables.
 func fromEnv() Config {
 	port := 5432
 	if raw := os.Getenv("PGPORT"); raw != "" {

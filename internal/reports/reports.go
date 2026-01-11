@@ -1,3 +1,4 @@
+// Package reports loads report SQL definitions.
 package reports
 
 import (
@@ -14,6 +15,7 @@ type Report struct {
 	UsesDateRange bool
 }
 
+// LoadAll reads report SQL from sql/answer and returns the CLI registry.
 func LoadAll() (map[string]Report, error) {
 	baseDir := os.Getenv("REPORT_SQL_DIR")
 	if baseDir == "" {
@@ -62,6 +64,7 @@ func loadSQL(baseDir, filename string) (string, error) {
 	return string(data), nil
 }
 
+// DefaultDateRange returns the default report date window (2024).
 func DefaultDateRange() (time.Time, time.Time) {
 	start := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 	end := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)

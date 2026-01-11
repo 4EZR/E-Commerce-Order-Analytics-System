@@ -1,3 +1,4 @@
+// Command reportcli runs SQL reports and optional BI API pushes.
 package main
 
 import (
@@ -15,6 +16,7 @@ import (
 	"archipelago/internal/reports"
 )
 
+// main parses CLI flags and runs the requested command.
 func main() {
 	var (
 		reportKey  = flag.String("report", "", "Report key to run (e.g. cohort-analysis)")
@@ -114,6 +116,7 @@ func main() {
 	log.Printf("report=%s rows=%d duration=%s output=%s", report.Key, rowCount, duration, path)
 }
 
+// parseDateRange validates and parses a report date window.
 func parseDateRange(startRaw, endRaw string) (time.Time, time.Time, error) {
 	if startRaw == "" && endRaw == "" {
 		start, end := reports.DefaultDateRange()
@@ -141,6 +144,7 @@ func parseDateRange(startRaw, endRaw string) (time.Time, time.Time, error) {
 	return start, end, nil
 }
 
+// runDailySales sends the daily sales payload to the BI API.
 func runDailySales(cfg config.Config, reportDateRaw string) {
 	reportDate, err := parseReportDate(reportDateRaw)
 	if err != nil {
@@ -166,6 +170,7 @@ func runDailySales(cfg config.Config, reportDateRaw string) {
 	log.Printf("report=daily_sales date=%s total_orders=%d total_revenue=%.2f duration=%s", payload.Date, payload.Data.TotalOrders, payload.Data.TotalRevenue, time.Since(start))
 }
 
+// parseReportDate parses the daily sales report date.
 func parseReportDate(raw string) (time.Time, error) {
 	if raw == "" {
 		return time.Now().AddDate(0, 0, -1).Truncate(24 * time.Hour), nil

@@ -1,3 +1,4 @@
+// Package db manages database connections.
 package db
 
 import (
@@ -9,6 +10,7 @@ import (
 	"archipelago/internal/config"
 )
 
+// Open creates and verifies a Postgres connection.
 func Open(cfg config.Config) (*sql.DB, error) {
 	dsn := fmt.Sprintf(
 		"host=%s port=%d user=%s password=%s dbname=%s sslmode=%s",

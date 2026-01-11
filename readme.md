@@ -106,6 +106,9 @@ CREATE TABLE order_items (
 ALTER TABLE order_items
     ADD CONSTRAINT uq_order_items_order_product UNIQUE (order_id, product_id);
 ```
+Mermaid Diagram
+- https://www.mermaidchart.com/app/projects/db36752e-5657-4b54-8533-eef435dae017/diagrams/10495dca-1c86-4e8a-a156-dd45402bf561/share/invite/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkb2N1bWVudElEIjoiMTA0OTVkY2EtMWM4Ni00ZThhLWExNTYtZGQ0NTQwMmJmNTYxIiwiYWNjZXNzIjoiVmlldyIsImlhdCI6MTc2ODEyMzQxMH0.aQ77SPtt6hB1A97oJvMXv4dJRnWQ3Uv8BLlLVpLejxY
+
 
 Performance Issues (1M+ customers, 10M+ orders, 50M+ order_items)
 - Large scans on orders by date/status without selective indexes
@@ -155,3 +158,4 @@ Docker (Go CLI + Python)
 - Run Go report (local DB): `docker run --rm --env-file .env -v "$PWD/reports:/app/reports" archipelago-tools --report=product-performance`
 - Run Go report (compose network): `docker run --rm --network archipelago_default -e PGHOST=postgres -e PGPORT=5432 -e PGUSER=screening -e PGPASSWORD=screening -e PGDATABASE=screening_ecom -v "$PWD/reports:/app/reports" archipelago-tools --report=product-performance`
 - Run Python generator: `docker run --rm -v "$PWD/data:/app/data" archipelago-tools python /app/scripts/python/generate_dummy.py --mode=small --output-dir=/app/data/generated`
+

@@ -12,7 +12,7 @@ Each recurring request is treated as a scheduled, idempotent job that:
 
 1. Runs a dedicated SQL/report via the Go CLI.
 2. Writes a JSON output artifact to a known location (e.g. `reports/` or object storage).
-3. Optionally sends a notification (email/Slack) containing a short summary and a link to the full report.
+3. Optionally sends a notification (email) containing a short summary and a link to the full report.
 
 The idea is “reports as code”: each business request corresponds to a named report in the CLI, making jobs easy to version, monitor, and re-run.
 
@@ -55,7 +55,7 @@ High-level flow for an automated report:
     |
     +--> [JSON Output]   -- e.g. ./reports/weekly_sales_YYYY-MM-DD.json
     |
-    +--> [Notification]  -- optional: Slack / email summary
+    +--> [Notification]  -- optional: email summary
 ```
 
 Detailed components:
@@ -83,13 +83,13 @@ Storage
 - Real system: S3/GCS with a prefix like `reports/<report_name>/YYYY/MM/DD/`.
 
 Notification (optional)
-- Simple: email or Slack webhook with a summary and link.
+- Simple: email  and link.
 
 Technology choices
 - Database: PostgreSQL with schema/indexes in `sql/01_schema.sql` and `sql/02_indexes.sql`.
 - Processing: Go CLI (single binary) for portability.
 - Scheduling: cron, GitHub Actions, or Cloud Scheduler.
-- Notifications: SMTP email or Slack webhook.
+- Notifications: SMTP email.
 - BI push: `net/http` client with `Authorization: Bearer <token>`.
 
 ---
