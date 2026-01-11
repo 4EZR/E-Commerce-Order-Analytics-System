@@ -1,4 +1,4 @@
-Schema (Simplified)
+Schema
 
 ```sql
 -- Customers table
